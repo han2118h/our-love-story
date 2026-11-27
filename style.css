@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold: #e8c887;
+  --cream: #fff5e8;
+  --rose: #eaa4b5;
+  --ink: #120e18;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--ink); color:var(--cream); font-family:Manrope, sans-serif; }
+#game { position:relative; width:100%; height:100%; overflow:hidden; }
+#world { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.screen { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(ellipse at center, rgba(20,13,24,.42), rgba(9,7,13,.83)); z-index:5; }
+.hidden { display:none !important; }
+.intro-card, .proposal-card, .celebration-card { width:min(660px, 94vw); text-align:center; padding:clamp(26px,5vw,58px); border:1px solid rgba(232,200,135,.35); background:linear-gradient(145deg,rgba(28,20,31,.94),rgba(13,10,18,.94)); box-shadow:0 24px 90px rgba(0,0,0,.45), inset 0 0 55px rgba(232,200,135,.045); backdrop-filter:blur(16px); }
+.intro-card { animation:rise .9s ease both; }
+.eyebrow, .celebration-kicker { letter-spacing:.28em; color:var(--gold); font-size:10px; font-weight:700; }
+h1,h2 { font-family:'Cormorant Garamond',serif; font-weight:500; }
+.intro-card h1 { font-size:clamp(48px,8vw,82px); line-height:.92; margin:22px 0; }
+em { color:var(--gold); font-weight:400; }
+.intro-card p { color:#e5d8d0; line-height:1.9; font-size:14px; margin:0 0 30px; }
+.primary-btn { border:0; cursor:pointer; padding:16px 27px; color:#231723; background:linear-gradient(110deg,#f4dba8,#d7aa69); letter-spacing:.13em; font-size:11px; font-weight:800; box-shadow:0 8px 28px rgba(218,176,109,.22); transition:transform .2s,filter .2s; }
+.primary-btn:hover { transform:translateY(-3px); filter:brightness(1.08); }
+.primary-btn span { margin-left:12px; color:#8d344e; }
+.small-note { margin-top:22px; font-size:10px; color:#a99ca8; letter-spacing:.06em; }
+#hud { position:absolute; z-index:3; inset:0; pointer-events:none; }
+.hud-name { position:absolute; top:22px; left:24px; font-size:10px; letter-spacing:.18em; font-weight:700; color:#f8e8d1; }
+.status-dot { display:inline-block; width:7px;height:7px;border-radius:50%;background:#e5bd7b;margin-right:9px;box-shadow:0 0 12px #e5bd7b; }
+.hud-controls { position:absolute; top:22px; left:50%; transform:translateX(-50%); font-size:10px; color:#d4c4c7; background:rgba(16,12,19,.55); padding:10px 14px; border:1px solid rgba(255,255,255,.1); }
+.hud-controls span { color:var(--gold); padding:0 5px; }
+.sound-btn { pointer-events:auto; position:absolute; top:16px; right:20px; color:#f7e7d1; background:rgba(18,12,20,.65); border:1px solid rgba(232,200,135,.35); padding:10px 13px; font-size:9px; letter-spacing:.12em; cursor:pointer; }
+.hint { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); padding:12px 20px; background:rgba(16,12,19,.72); border:1px solid rgba(232,200,135,.35); color:#f8e8d1; font-size:11px; letter-spacing:.06em; }
+.dialogue { position:absolute; z-index:4; left:50%; bottom:35px; transform:translateX(-50%); width:min(620px,90vw); padding:20px 24px; background:rgba(15,10,18,.92); border:1px solid rgba(232,200,135,.4); box-shadow:0 12px 40px #0008; }
+.dialogue-label { color:var(--gold); font-size:9px; letter-spacing:.2em; font-weight:800; margin-bottom:9px; }
+.dialogue-label span { color:var(--rose); }
+#dialogueText { font-family:'Cormorant Garamond',serif; font-size:clamp(22px,4vw,30px); }
+.text-btn { float:right; margin-top:12px; border:0; background:none; color:var(--gold); font-size:10px; letter-spacing:.14em; cursor:pointer; padding:8px; }
+.photo-caption { position:absolute; z-index:4; bottom:30px; left:50%; transform:translateX(-50%); text-align:center; background:rgba(15,10,18,.85); border:1px solid rgba(232,200,135,.45); padding:13px 24px; min-width:min(360px,85vw); }
+.photo-caption span { display:block; font-size:8px; letter-spacing:.25em; color:var(--gold); margin-bottom:5px; }
+.photo-caption strong { font-family:'Cormorant Garamond',serif; font-size:23px; font-weight:500; }
+.proposal-card { animation:rise .8s ease both; }
+.ring-icon { font-size:45px; margin-bottom:12px; filter:drop-shadow(0 0 18px #e8c88788); }
+.proposal-card h2 { color:var(--gold); font-size:38px; margin:14px 0 0; }
+.proposal-card h1 { font-size:clamp(48px,8vw,72px); margin:8px 0 12px; line-height:.95; }
+.proposal-copy { color:#e8d9d9; line-height:1.8; max-width:450px; margin:14px auto; font-size:14px; }
+.forever { color:#cbb8c1; font-size:12px; margin:0 0 26px; }
+.proposal-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.no-btn { cursor:pointer; padding:15px 25px; color:#f5dce4; background:transparent; border:1px solid rgba(234,164,181,.55); font-size:11px; letter-spacing:.1em; }
+.no-message { min-height:22px; color:#f0b5c4; font-size:12px; margin-top:17px; }
+.celebration-card { animation:rise .8s ease both; }
+.celebration-card h1 { color:var(--gold); font-size:clamp(50px,9vw,86px); line-height:.9; margin:18px 0 0; }
+.big-heart { color:#e77d9b; font-size:54px; margin:7px 0; animation:heartbeat 1s infinite; text-shadow:0 0 30px #e77d9b99; }
+.celebration-card h2 { font-size:34px; margin:0 0 12px; }
+.celebration-card p { line-height:1.8; color:#e9dce0; font-size:14px; }
+.love-line { color:var(--gold) !important; margin:20px auto 28px; }
+.mobile-controls { position:absolute; z-index:4; inset:auto 0 16px; display:flex; justify-content:space-between; align-items:end; padding:0 16px; pointer-events:none; }
+.dpad { pointer-events:auto; }
+.dpad button { width:42px;height:38px;margin:2px;border:1px solid #e8c88788;background:#170f1ccc;color:#fff0d8;border-radius:8px; }
+.dpad div { display:flex; justify-content:center; }
+.interact-btn { pointer-events:auto; border:1px solid #e8c88788; background:#170f1ccc;color:#fff0d8;padding:14px;font-size:10px;letter-spacing:.1em; }
+@keyframes rise { from {opacity:0; transform:translateY(18px)} to {opacity:1; transform:translateY(0)} }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+@media(max-width:700px) {
+ .hud-controls { display:none; }
+ .hud-name { top:14px;left:12px;font-size:8px; }
+ .sound-btn { top:9px;right:10px;padding:8px;font-size:8px; }
+ .hint { bottom:115px; width:max-content; max-width:90vw; text-align:center; }
+ .dialogue { bottom:100px; }
+ .proposal-card,.intro-card,.celebration-card { padding:27px 20px; }
+}

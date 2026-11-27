@@ -1,0 +1,1 @@
+Add photo1.jpg through photo8.jpg in this folder. The gallery will use placeholders until you add them.

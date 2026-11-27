@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e18">
+  <title>The Museum of Our Love ❤️</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+
+    <div id="loading" class="screen">
+      <div class="loader-heart">♥</div>
+      <p>Preparing a little world for Yvone…</p>
+      <div class="loading-track"><span></span></div>
+    </div>
+
+    <section id="intro" class="screen hidden">
+      <div class="intro-card">
+        <div class="eyebrow">A WORLD MADE FOR TWO</div>
+        <h1>Welcome to<br><em>our little story,</em> Yvone.</h1>
+        <p>Some memories deserve more than a place in our phones.<br>Tonight, they're waiting for you here.</p>
+        <button id="startBtn" class="primary-btn">START OUR JOURNEY <span>♥</span></button>
+        <div class="small-note">Best experienced with sound on · Use WASD or arrow keys</div>
+      </div>
+    </section>
+
+    <div id="hud" class="hidden">
+      <div class="hud-name"><span class="status-dot"></span> THE MUSEUM OF OUR LOVE</div>
+      <div class="hud-controls">W A S D <span>or</span> arrow keys to move · Mouse drag to look</div>
+      <button id="soundBtn" class="sound-btn" aria-label="Toggle sound">♫ SOUND ON</button>
+      <div id="hint" class="hint">Find Hanzallah</div>
+    </div>
+
+    <div id="dialogue" class="dialogue hidden">
+      <div class="dialogue-label">HANZALLAH <span>♥</span></div>
+      <div id="dialogueText">Hey beautiful, come with me.</div>
+      <button id="dialogueNext" class="text-btn">CONTINUE →</button>
+    </div>
+
+    <div id="photoCaption" class="photo-caption hidden">
+      <span>OUR MEMORY</span>
+      <strong id="captionText"></strong>
+    </div>
+
+    <div id="proposal" class="screen hidden">
+      <div class="proposal-card">
+        <div class="ring-icon">💍</div>
+        <div class="eyebrow">A QUESTION FROM MY HEART</div>
+        <h2>Yvone,</h2>
+        <p class="proposal-copy">Every picture tells a story, but my favourite story is the one I'm living with you.</p>
+        <h1>Will you marry me?</h1>
+        <p class="forever">I want you beside me in every chapter still to come. ❤️</p>
+        <div class="proposal-actions">
+          <button id="yesBtn" class="primary-btn">YES, I WILL ❤️</button>
+          <button id="noBtn" class="no-btn">NO 🥺</button>
+        </div>
+        <div id="noMessage" class="no-message" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="celebration" class="screen hidden">
+      <div class="celebration-card">
+        <div class="celebration-kicker">THE BEST ANSWER EVER</div>
+        <h1>SHE SAID YES!!!</h1>
+        <div class="big-heart">♥</div>
+        <h2>MY FOREVER PERSON.</h2>
+        <p>Yvone, I choose you today, tomorrow,<br>and every day after that.</p>
+        <p class="love-line">Thank you for being my favourite part of this life. I love you. ❤️</p>
+        <button id="replayBtn" class="primary-btn">REPLAY OUR STORY ↻</button>
+      </div>
+    </div>
+
+    <div id="mobileControls" class="mobile-controls hidden">
+      <div class="dpad">
+        <button data-move="forward">▲</button>
+        <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+      </div>
+      <button id="mobileInteract" class="interact-btn">TAP TO CONTINUE</button>
+    </div>
+  </div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
